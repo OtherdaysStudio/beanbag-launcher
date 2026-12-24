@@ -8,10 +8,9 @@ const PORT = 4173;
 const shots = process.env.SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
 
-// npx is a .cmd file on Windows, which only a shell can start.
-const server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort"], {
+// Vite runs in node itself: through npx and a shell, kill() leaves the server alive on Windows.
+const server = spawn(process.execPath, ["node_modules/vite/bin/vite.js", "preview", "--port", String(PORT), "--strictPort"], {
   stdio: "ignore",
-  shell: process.platform === "win32",
 });
 const browser = await chromium.launch();
 let failed = false;

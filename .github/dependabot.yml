@@ -5,3 +5,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # One pull request for all actions: each pull request runs a full Windows build.
+    groups:
+      actions:
+        patterns: ["*"]
